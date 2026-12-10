@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoLight | Modelo demonstrativo Melo Visual</title>
+<meta name="claude:search" content="Modelo demonstrativo de site para lojas de acessórios automotivos, da Melo Visual, com a marca fictícia AutoLight. Página escura com faróis que acendem, categorias de serviços e galeria ilustrada.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090c10;--surf:#131920;--line:#27313c;--text:#eef3f7;--muted:#9daab7;--led:#58c8ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font:17px/1.55 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.marca{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1}
+h1{font-size:clamp(3.4rem,11vw,7rem)}h2{font-size:clamp(2.3rem,6vw,3.6rem);margin-bottom:24px}h3{font-size:1.6rem;margin-bottom:6px}
+a{color:inherit}p{color:var(--muted);max-width:56ch}
+.w{max-width:1080px;margin:auto;padding:0 20px}section{padding:64px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap}
+.marca{font-size:1.7rem;text-decoration:none}
+nav{display:flex;gap:26px}nav a{text-decoration:none}nav a:hover{color:var(--led)}
+#menu{display:none}
+.btn{display:inline-block;background:var(--led);color:#04121c;border:2px solid var(--led);padding:13px 24px;border-radius:4px;font:600 1rem Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{box-shadow:0 0 22px #58c8ff77}
+.alt{background:none;color:var(--text);border-color:var(--line)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{text-align:center;padding-top:48px}.hero p{margin:18px auto 26px}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+svg{display:block;width:100%;height:auto}
+.carro{max-width:760px;margin:24px auto 0}
+.luz{opacity:.12;transition:opacity .5s}.on .luz{opacity:1}.on .led{filter:drop-shadow(0 0 7px var(--led))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--surf);border-radius:6px;overflow:hidden}.card div{padding:18px 20px 22px}
+.card a{color:var(--led);font-weight:600;display:inline-block;margin-top:12px}
+.arte{background:#0d1218;fill:none;stroke:#7d8c9b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.arte .az{stroke:var(--led)}
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+figure{flex:0 0 min(82%,460px);scroll-snap-align:start}figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.faixa{background:var(--surf);border-block:1px solid var(--line);text-align:center}.faixa p{margin:0 auto 24px}
+footer{padding:44px 0;font-size:.95rem}footer .w{display:grid;gap:12px;justify-items:start}
+@media(max-width:700px){#menu{display:block;padding:8px 14px}nav{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:10px}nav.aberto{display:flex}nav a{padding:10px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.btn,nav a,.card a,footer a,.marca{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#menu{display:none}.nota{margin:-12px 0 20px}h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:700px){#menu{display:inline-flex}nav{display:none}nav.aberto{display:flex}nav a{justify-content:flex-start}section{padding:48px 0}h1{font-size:clamp(2.8rem,15vw,4.2rem)}h2{font-size:2.2rem}body{font-size:16px}.hero{padding-top:32px}.acoes .btn{flex:1 1 100%}.carro{margin:20px -12px 0}.grid{grid-template-columns:1fr}figure{flex-basis:85%}}
+main>section{padding-top:80px;padding-bottom:80px}main>.hero{padding-top:48px;padding-bottom:24px}
+@media(max-width:700px){main>section{padding-top:48px;padding-bottom:48px}main>.hero{padding-top:32px;padding-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="#inicio">AutoLight</a>
+<button id="menu" type="button" aria-controls="nav" class="btn alt" aria-expanded="false">Menu</button>
+<nav id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#galeria">Galeria</a><a href="#melo">Melo Visual</a></nav>
+</div></header>
+<main id="inicio">
+<section class="hero w">
+<h1>Seu carro merece mais.</h1>
+<p>Acessórios automotivos, tecnologia e estilo para transformar sua experiência ao volante.</p>
+<div class="acoes">
+<a class="btn" href="#servicos">Ver serviços</a>
+<button class="btn alt" id="farol" type="button" aria-pressed="true">Apagar faróis</button>
+</div>
+<div class="carro on" id="carro">
+<svg viewBox="0 0 800 340" role="img" aria-label="Ilustração da frente de um carro com faróis de LED">
+<defs><radialGradient id="g"><stop stop-color="#58c8ff" stop-opacity=".55"/><stop offset="1" stop-color="#58c8ff" stop-opacity="0"/></radialGradient></defs>
+<g class="luz"><ellipse cx="190" cy="200" rx="190" ry="90" fill="url(#g)"/><ellipse cx="610" cy="200" rx="190" ry="90" fill="url(#g)"/></g>
+<path fill="#05070a" d="M135 255h90v55q-45 15-90 0zM575 255h90v55q-45 15-90 0z"/>
+<path fill="#161e27" stroke="#3a4856" stroke-width="2" d="M110 270Q95 190 150 160L215 150 265 70Q400 40 535 70L585 150 650 160Q705 190 690 270Q400 300 110 270Z"/>
+<path fill="#080c11" d="M240 146L280 82Q400 62 520 82L560 146Z"/>
+<path fill="#080c11" d="M285 205h230l-30 55H315z"/>
+<g class="led" stroke="#cfefff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M135 188l75 8 40 18M665 188l-75 8-40 18"/><path d="M150 247h55M650 247h-55"/></g>
+</svg>
+</div>
+</section>
+<section class="w" id="servicos"><h2>Categorias de serviços</h2><div class="grid" id="cards"></div></section>
+<section class="w" id="sobre"><h2>Seu projeto automotivo começa aqui.</h2>
+<p>Este espaço apresenta a loja: quem procura acessórios automotivos conhece as categorias disponíveis e encontra soluções para personalizar o veículo e deixá-lo mais funcional.</p></section>
+<section class="w" id="galeria"><h2>Galeria ilustrativa</h2><p class="nota">Desenhos de exemplo, que não representam trabalhos reais de nenhuma empresa. Deslize para o lado.</p><div class="galeria" id="fotos" tabindex="0"></div></section>
+<section class="faixa" id="melo"><div class="w">
+<h2>Um site assim para a sua loja</h2>
+<p>A Melo Visual produz materiais visuais para empresas. Este modelo pode ser adaptado com a marca, as fotos e os serviços de cada loja.</p>
+<a class="btn" href="#servicos">Rever as categorias</a>
+</div></section>
+</main>
+<footer><div class="w">
+<span class="marca">AutoLight</span>
+<p>Demonstração conceitual da Melo Visual. AutoLight é uma marca fictícia, criada só para este exemplo.</p>
+<a href="#inicio">Voltar ao topo</a>
+</div></footer>
+<script>
+const servicos=[
+["Iluminação LED","Mais presença e estilo para o visual do seu carro.",'<path d="M150 45q-70 0-70 45t70 45z"/><path class="az" d="M175 60l75-15M180 90h80M175 120l75 15"/>'],
+["Películas térmicas","Conforto, privacidade e acabamento para os vidros.",'<path d="M60 140L125 40h135v100z"/><path class="az" d="M130 120l45-60M165 125l45-60"/>'],
+["Engates","Para levar mais com você nos seus trajetos.",'<path d="M55 55h90v40h75v20h-95V75H55z"/><circle class="az" cx="230" cy="75" r="20"/>'],
+["Capotas","Cobertura e visual alinhado para a caçamba.",'<path d="M30 115V85l40-45h65v45h135v30"/><circle cx="80" cy="125" r="18"/><circle cx="225" cy="125" r="18"/><path class="az" d="M140 80h130"/>'],
+["Acessórios","Detalhes para deixar o carro do seu jeito.",'<circle cx="160" cy="90" r="58"/><circle class="az" cx="160" cy="90" r="17"/><path d="M160 32v41M105 108l39-12M216 108l-40-12"/>']];
+const el=id=>document.getElementById(id);
+const arte=(d,t)=>`<svg class="arte" viewBox="0 0 320 180" role="img" aria-label="Ilustração: ${t}">${d}</svg>`;
+el("cards").innerHTML=servicos.map(([t,x,d])=>`<article class="card">${arte(d,t)}<div><h3>${t}</h3><p>${x}</p><a href="#melo">Quero um site assim</a></div></article>`).join("");
+el("fotos").innerHTML=[0,3,1,2].map(i=>`<figure>${arte(servicos[i][2],servicos[i][0])}<figcaption>${servicos[i][0]} (ilustração)</figcaption></figure>`).join("");
+const farol=el("farol"),carro=el("carro"),menu=el("menu"),nav=el("nav");
+farol.addEventListener("click",()=>{const on=carro.classList.toggle("on");farol.textContent=on?"Apagar faróis":"Acender faróis";farol.setAttribute("aria-pressed",on)});
+const abrir=v=>{nav.classList.toggle("aberto",v);menu.setAttribute("aria-expanded",v)};
+menu.addEventListener("click",()=>abrir(!nav.classList.contains("aberto")));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))abrir(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("aberto")){abrir(false);menu.focus()}});
+</script>
+</body>
+</html>
