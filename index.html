@@ -4,108 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AutoLight | Modelo demonstrativo Melo Visual</title>
-<meta name="claude:search" content="Modelo demonstrativo de site para lojas de acessórios automotivos, da Melo Visual, com a marca fictícia AutoLight. Página escura com faróis que acendem, categorias de serviços e galeria ilustrada.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090c10;--surf:#131920;--line:#27313c;--text:#eef3f7;--muted:#9daab7;--led:#58c8ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
-body{background:var(--bg);color:var(--text);font:17px/1.55 Barlow,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-h1,h2,h3,.marca{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1}
-h1{font-size:clamp(3.4rem,11vw,7rem)}h2{font-size:clamp(2.3rem,6vw,3.6rem);margin-bottom:24px}h3{font-size:1.6rem;margin-bottom:6px}
-a{color:inherit}p{color:var(--muted);max-width:56ch}
-.w{max-width:1080px;margin:auto;padding:0 20px}section{padding:64px 0}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap}
-.marca{font-size:1.7rem;text-decoration:none}
-nav{display:flex;gap:26px}nav a{text-decoration:none}nav a:hover{color:var(--led)}
-#menu{display:none}
-.btn{display:inline-block;background:var(--led);color:#04121c;border:2px solid var(--led);padding:13px 24px;border-radius:4px;font:600 1rem Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
-.btn:hover{box-shadow:0 0 22px #58c8ff77}
-.alt{background:none;color:var(--text);border-color:var(--line)}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hero{text-align:center;padding-top:48px}.hero p{margin:18px auto 26px}
-.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+:root{--bg:#080b0f;--surf:#111820;--line:#26313d;--text:#eef3f7;--muted:#a3b0bd;--led:#58c8ff;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.marca{font-family:"Barlow Condensed",Impact,sans-serif;line-height:.98}
+h1{font-size:clamp(3.6rem,8.5vw,7.4rem)}h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:12px}h3{font-size:2rem;margin-bottom:8px}
+p{color:var(--muted);max-width:46ch}a{color:inherit;text-decoration:none}
+.w{width:100%;max-width:1160px;margin-inline:auto;padding-inline:20px}
+.sec{padding-block:112px;border-top:1px solid var(--line)}
 svg{display:block;width:100%;height:auto}
-.carro{max-width:760px;margin:24px auto 0}
-.luz{opacity:.12;transition:opacity .5s}.on .luz{opacity:1}.on .led{filter:drop-shadow(0 0 7px var(--led))}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card{background:var(--surf);border-radius:6px;overflow:hidden}.card div{padding:18px 20px 22px}
-.card a{color:var(--led);font-weight:600;display:inline-block;margin-top:12px}
-.arte{background:#0d1218;fill:none;stroke:#7d8c9b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.arte .az{stroke:var(--led)}
-.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-figure{flex:0 0 min(82%,460px);scroll-snap-align:start}figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
-.faixa{background:var(--surf);border-block:1px solid var(--line);text-align:center}.faixa p{margin:0 auto 24px}
-footer{padding:44px 0;font-size:.95rem}footer .w{display:grid;gap:12px;justify-items:start}
-@media(max-width:700px){#menu{display:block;padding:8px 14px}nav{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:10px}nav.aberto{display:flex}nav a{padding:10px 0}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:68px}
+.marca{font-size:1.8rem;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.marca i{width:28px;height:12px;border-top:4px solid var(--led);border-right:4px solid var(--led);transform:skewX(35deg)}
+nav{display:flex;gap:28px;align-items:center}nav a{display:inline-flex;align-items:center;min-height:44px}nav a:hover{color:var(--led)}
+nav .mv{border-left:1px solid var(--line);padding-left:28px;color:var(--muted)}
+button,input{font:600 1rem Barlow,system-ui,sans-serif;color:inherit}
+.btn,.chip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;font-weight:600;transition:background .2s,border-color .2s}
+.btn:hover,.chip:hover{border-color:var(--led)}
+.cheio{background:var(--led);border-color:var(--led);color:#04121c}.cheio:hover{background:#8ad9ff}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+#menu{display:none}
+.hero{position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:5fr 7fr;align-items:center;min-height:min(80vh,680px);padding-block:48px}
+.hero p{margin:24px 0 32px;font-size:1.2rem}.acoes{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.hero .texto{position:relative;z-index:2}
+#carro{width:124%;margin-left:-6%}
+.luz{opacity:0;transition:opacity .6s}.on .luz{opacity:1}.led{stroke:#52616f;transition:stroke .3s}.on .led{stroke:#e5f7ff;filter:drop-shadow(0 0 9px var(--led))}
+.palco{background:linear-gradient(#0c1219,#121c26);border:1px solid var(--line);border-radius:6px}
+.serv{display:grid;grid-template-columns:7fr 5fr;gap:32px;margin-top:40px;align-items:start}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#080b0f}
+.corpo{fill:#26333f;stroke:#8394a5;stroke-width:2;stroke-linejoin:round}
+.vidro{fill:#9fd6f2;fill-opacity:.55}.pel .vidro{fill:#05080b;fill-opacity:1}
+.capota{fill:#3b4a59;stroke:#a9bac9;stroke-width:2;display:none}.cap .capota,.mapa .capota{display:block}
+.engate{fill:none;stroke:#a9bac9;stroke-width:9}
+.farol{fill:#788895}.facho{fill:var(--led);opacity:0}.aceso .facho{opacity:.28}.aceso .farol{fill:#effaff}
+.extra{fill:none;stroke:#a9bac9;stroke-width:7;stroke-linecap:round}
+.mapa .parte{transition:filter .2s}
+.mapa[data-sel="0"] .p0,.mapa[data-sel="2"] .p2,.mapa[data-sel="4"] .p4{filter:drop-shadow(0 0 8px var(--led)) drop-shadow(0 0 3px var(--led))}
+.mapa[data-sel="0"] .farol{fill:#fff}.mapa[data-sel="0"] .facho{opacity:.3}
+.mapa[data-sel="1"] .vidro{fill:var(--led);fill-opacity:1}.mapa[data-sel="3"] .capota{fill:var(--led)}
+.mapa[data-sel="2"] .engate,.mapa[data-sel="4"] .extra{stroke:var(--led)}
+.comparar{margin-top:20px;padding:24px 0}.comparar svg{max-width:860px;margin:auto}
+.estado{margin:12px 0 0}
+.nota{font-size:.9rem;margin-top:8px}
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
+.melo{background:#e9eef2;color:#0b1218;padding-block:104px}.melo p{color:#42515f}
+.melo .w{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.melo label{display:block;font-weight:600;margin-bottom:8px}
+.melo input{width:100%;min-height:52px;border:1px solid #8996a3;border-radius:3px;padding:0 14px;background:#fff;margin-bottom:12px}
+.melo .btn{width:100%;background:#0b1218;color:#fff;border-color:#0b1218}
+#status{margin-top:12px;overflow-wrap:anywhere}
+footer{padding-block:40px;font-size:.95rem}footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:800px){
+body{font-size:16px}
+#menu{display:inline-flex}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:12px}nav.aberto{display:flex}nav .mv{border:0;border-top:1px solid var(--line);padding:0}
+.hero .w{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0;padding-block:8px 40px}
+#carro{width:124%;margin:0 -12%}h1{font-size:clamp(3.4rem,18vw,5rem)}.hero p{margin:16px 0 24px;font-size:1.05rem}.acoes .btn{flex:1}.acoes .btn{padding:0 12px}
+.sec,.melo{padding-block:64px}
+.serv,.sobre,.melo .w{grid-template-columns:1fr;gap:20px}.serv{margin-top:24px}
+.chips{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.chips .chip{padding:0 8px}.chips .chip:last-child:nth-child(odd){grid-column:1/-1}#modos{grid-template-columns:repeat(3,1fr)}#modos .chip:last-child{grid-column:auto}.comparar{padding:12px 0}
+.serv .chips{order:-1}.serv>div:last-child{display:contents}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.btn,nav a,.card a,footer a,.marca{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-#menu{display:none}.nota{margin:-12px 0 20px}h1,h2,h3{overflow-wrap:break-word}
-@media(max-width:700px){#menu{display:inline-flex}nav{display:none}nav.aberto{display:flex}nav a{justify-content:flex-start}section{padding:48px 0}h1{font-size:clamp(2.8rem,15vw,4.2rem)}h2{font-size:2.2rem}body{font-size:16px}.hero{padding-top:32px}.acoes .btn{flex:1 1 100%}.carro{margin:20px -12px 0}.grid{grid-template-columns:1fr}figure{flex-basis:85%}}
-main>section{padding-top:80px;padding-bottom:80px}main>.hero{padding-top:48px;padding-bottom:24px}
-@media(max-width:700px){main>section{padding-top:48px;padding-bottom:48px}main>.hero{padding-top:32px;padding-bottom:8px}}
 </style>
 </head>
 <body>
 <header><div class="w">
-<a class="marca" href="#inicio">AutoLight</a>
-<button id="menu" type="button" aria-controls="nav" class="btn alt" aria-expanded="false">Menu</button>
-<nav id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#galeria">Galeria</a><a href="#melo">Melo Visual</a></nav>
+<a class="marca" href="#inicio"><i></i>AutoLight</a>
+<button id="menu" class="btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#compare">Antes e depois</a><a href="#sobre">Sobre</a><a class="mv" href="#melo">Sobre este modelo</a></nav>
 </div></header>
 <main id="inicio">
-<section class="hero w">
+<section class="hero"><div class="w">
+<div class="texto">
 <h1>Seu carro merece mais.</h1>
 <p>Acessórios automotivos, tecnologia e estilo para transformar sua experiência ao volante.</p>
-<div class="acoes">
-<a class="btn" href="#servicos">Ver serviços</a>
-<button class="btn alt" id="farol" type="button" aria-pressed="true">Apagar faróis</button>
+<div class="acoes"><a class="btn cheio" href="#servicos">Ver serviços</a><button class="btn" id="liga" type="button" aria-pressed="true">Apagar faróis</button></div>
 </div>
-<div class="carro on" id="carro">
-<svg viewBox="0 0 800 340" role="img" aria-label="Ilustração da frente de um carro com faróis de LED">
-<defs><radialGradient id="g"><stop stop-color="#58c8ff" stop-opacity=".55"/><stop offset="1" stop-color="#58c8ff" stop-opacity="0"/></radialGradient></defs>
-<g class="luz"><ellipse cx="190" cy="200" rx="190" ry="90" fill="url(#g)"/><ellipse cx="610" cy="200" rx="190" ry="90" fill="url(#g)"/></g>
-<path fill="#05070a" d="M135 255h90v55q-45 15-90 0zM575 255h90v55q-45 15-90 0z"/>
-<path fill="#161e27" stroke="#3a4856" stroke-width="2" d="M110 270Q95 190 150 160L215 150 265 70Q400 40 535 70L585 150 650 160Q705 190 690 270Q400 300 110 270Z"/>
-<path fill="#080c11" d="M240 146L280 82Q400 62 520 82L560 146Z"/>
-<path fill="#080c11" d="M285 205h230l-30 55H315z"/>
-<g class="led" stroke="#cfefff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M135 188l75 8 40 18M665 188l-75 8-40 18"/><path d="M150 247h55M650 247h-55"/></g>
+<div id="carro" class="on">
+<svg viewBox="0 0 800 420" role="img" aria-label="Ilustração da frente de um carro com faróis de LED">
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58c8ff" stop-opacity=".45"/><stop offset="1" stop-color="#58c8ff" stop-opacity="0"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#344554"/><stop offset="1" stop-color="#0d141b"/></linearGradient></defs>
+<g class="luz" fill="url(#f)"><path d="M135 225L-10 420H330L245 245ZM665 225L810 420H470L555 245Z"/></g>
+<path fill="#030507" d="M125 285h95v68q-48 14-95 0zM580 285h95v68q-48 14-95 0z"/>
+<path fill="url(#l)" stroke="#667a8c" stroke-width="2" d="M90 300Q75 205 145 172L205 160 262 74Q400 42 538 74L595 160 655 172Q725 205 710 300Q640 330 400 332T90 300Z"/>
+<path fill="#070b10" stroke="#445666" d="M232 156L278 87Q400 66 522 87L568 156Q400 142 232 156Z"/>
+<path fill="#1a2631" d="M200 160l-60-12q-30 4-22 24l62 4zM600 160l60-12q30 4 22 24l-62 4z"/>
+<path fill="none" stroke="#5d7080" d="M238 172Q300 195 308 222M562 172Q500 195 492 222"/>
+<path fill="#05080b" stroke="#53687a" d="M278 228h244l-32 66H310z"/><path stroke="#2c3b48" stroke-width="3" d="M290 250h220M299 270h202"/>
+<g class="led" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M122 214l92 12 42 22M678 214l-92 12-42 22M140 280h68M660 280h-68"/></g>
 </svg>
 </div>
-</section>
-<section class="w" id="servicos"><h2>Categorias de serviços</h2><div class="grid" id="cards"></div></section>
-<section class="w" id="sobre"><h2>Seu projeto automotivo começa aqui.</h2>
-<p>Este espaço apresenta a loja: quem procura acessórios automotivos conhece as categorias disponíveis e encontra soluções para personalizar o veículo e deixá-lo mais funcional.</p></section>
-<section class="w" id="galeria"><h2>Galeria ilustrativa</h2><p class="nota">Desenhos de exemplo, que não representam trabalhos reais de nenhuma empresa. Deslize para o lado.</p><div class="galeria" id="fotos" tabindex="0"></div></section>
-<section class="faixa" id="melo"><div class="w">
-<h2>Um site assim para a sua loja</h2>
-<p>A Melo Visual produz materiais visuais para empresas. Este modelo pode ser adaptado com a marca, as fotos e os serviços de cada loja.</p>
-<a class="btn" href="#servicos">Rever as categorias</a>
+</div></section>
+<section class="sec" id="servicos"><div class="w">
+<h2>Onde cada serviço entra</h2><p>Escolha uma categoria para ver a parte do veículo.</p>
+<div class="serv"><div class="palco mapa" id="mapa" data-sel="0"></div>
+<div><div class="chips" id="chips" role="group" aria-label="Categorias"></div><div aria-live="polite"><h3 id="nome"></h3><p id="desc"></p></div></div></div>
+</div></section>
+<section class="sec" id="compare"><div class="w">
+<h2>Antes e depois</h2><p>Escolha um item e alterne entre sem e com.</p>
+<div class="chips" id="modos" role="group" aria-label="Comparação" style="margin:24px 0 0"></div>
+<div class="palco comparar" id="caixa"></div>
+<div class="chips estado" id="estado" role="group" aria-label="Sem ou com"></div>
+<p class="nota">Simulação desenhada. Não representa produtos nem resultados reais.</p>
+</div></section>
+<section class="sec" id="sobre"><div class="w sobre">
+<h2>Seu projeto automotivo começa aqui.</h2>
+<p>Este espaço apresenta a loja: quem procura acessórios automotivos conhece as categorias disponíveis e encontra soluções para personalizar o veículo e deixá-lo mais funcional.</p>
+</div></section>
+<section class="melo" id="melo"><div class="w">
+<div><h2>Um site assim para a sua loja</h2><p>A AutoLight é fictícia. A Melo Visual, que produz materiais visuais para empresas, pode adaptar este modelo com a marca, as fotos e os serviços da sua loja.</p></div>
+<form id="contato"><label for="loja">Nome da sua loja</label><input id="loja" required autocomplete="organization"><button class="btn" id="enviar">Copiar mensagem de interesse</button><p id="status" role="status"></p></form>
 </div></section>
 </main>
-<footer><div class="w">
-<span class="marca">AutoLight</span>
-<p>Demonstração conceitual da Melo Visual. AutoLight é uma marca fictícia, criada só para este exemplo.</p>
-<a href="#inicio">Voltar ao topo</a>
-</div></footer>
+<footer><div class="w"><span>Demonstração conceitual da Melo Visual. AutoLight é uma marca fictícia.</span><a href="#inicio">Voltar ao topo</a></div></footer>
 <script>
-const servicos=[
-["Iluminação LED","Mais presença e estilo para o visual do seu carro.",'<path d="M150 45q-70 0-70 45t70 45z"/><path class="az" d="M175 60l75-15M180 90h80M175 120l75 15"/>'],
-["Películas térmicas","Conforto, privacidade e acabamento para os vidros.",'<path d="M60 140L125 40h135v100z"/><path class="az" d="M130 120l45-60M165 125l45-60"/>'],
-["Engates","Para levar mais com você nos seus trajetos.",'<path d="M55 55h90v40h75v20h-95V75H55z"/><circle class="az" cx="230" cy="75" r="20"/>'],
-["Capotas","Cobertura e visual alinhado para a caçamba.",'<path d="M30 115V85l40-45h65v45h135v30"/><circle cx="80" cy="125" r="18"/><circle cx="225" cy="125" r="18"/><path class="az" d="M140 80h130"/>'],
-["Acessórios","Detalhes para deixar o carro do seu jeito.",'<circle cx="160" cy="90" r="58"/><circle class="az" cx="160" cy="90" r="17"/><path d="M160 32v41M105 108l39-12M216 108l-40-12"/>']];
+const CONTATO="86994360306";
 const el=id=>document.getElementById(id);
-const arte=(d,t)=>`<svg class="arte" viewBox="0 0 320 180" role="img" aria-label="Ilustração: ${t}">${d}</svg>`;
-el("cards").innerHTML=servicos.map(([t,x,d])=>`<article class="card">${arte(d,t)}<div><h3>${t}</h3><p>${x}</p><a href="#melo">Quero um site assim</a></div></article>`).join("");
-el("fotos").innerHTML=[0,3,1,2].map(i=>`<figure>${arte(servicos[i][2],servicos[i][0])}<figcaption>${servicos[i][0]} (ilustração)</figcaption></figure>`).join("");
-const farol=el("farol"),carro=el("carro"),menu=el("menu"),nav=el("nav");
-farol.addEventListener("click",()=>{const on=carro.classList.toggle("on");farol.textContent=on?"Apagar faróis":"Acender faróis";farol.setAttribute("aria-pressed",on)});
-const abrir=v=>{nav.classList.toggle("aberto",v);menu.setAttribute("aria-expanded",v)};
-menu.addEventListener("click",()=>abrir(!nav.classList.contains("aberto")));
-nav.addEventListener("click",e=>{if(e.target.closest("a"))abrir(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("aberto")){abrir(false);menu.focus()}});
+const pickup=`<svg viewBox="30 55 810 260" role="img" aria-label="Ilustração lateral de uma picape">
+<path d="M30 296H775" stroke="#334352" stroke-width="2"/>
+<g class="parte p0"><path class="facho" d="M718 200L840 150V292L718 220Z"/></g>
+<path class="corpo" d="M90 250V170H350L390 95H520L590 170L700 185Q725 195 722 250H665A55 55 0 0 0 555 250H255A55 55 0 0 0 145 250Z"/>
+<path class="vidro" d="M377 165L403 108H450V165ZM464 108H513L566 165H464Z"/>
+<rect class="capota" x="90" y="150" width="262" height="21" rx="4"/>
+<path class="engate" d="M92 236H55V220"/><g class="parte p2"><circle cx="55" cy="215" r="10" fill="#a9bac9"/></g>
+<g class="parte p0"><path class="farol" d="M690 194l28 7v16l-30-5Z"/></g>
+<g class="parte p4"><path class="extra" d="M268 266H542M404 80H508M418 82v12M494 82v12"/></g>
+<g fill="#05080b" stroke="#a9bac9" stroke-width="3"><circle cx="200" cy="250" r="46"/><circle cx="610" cy="250" r="46"/><circle cx="200" cy="250" r="20"/><circle cx="610" cy="250" r="20"/></g></svg>`;
+const servicos=[["Iluminação LED","Mais presença e estilo para o visual do seu carro."],["Películas térmicas","Conforto, privacidade e acabamento para os vidros."],["Engates","Para levar mais com você nos seus trajetos."],["Capotas","Cobertura e visual alinhado para a caçamba."],["Acessórios","Detalhes para deixar o carro do seu jeito."]];
+const modos=[["Iluminação","aceso"],["Película","pel"],["Capota","cap"]];
+function grupo(caixa,nomes,escolher){
+ nomes.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n;b.addEventListener("click",()=>marcar(i));el(caixa).append(b)});
+ const marcar=i=>{[...el(caixa).children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));escolher(i)};
+ marcar(0);
+}
+el("mapa").innerHTML=el("caixa").innerHTML=pickup;
+let modo=0,com=true;
+const comparar=()=>{el("caixa").className="palco comparar "+(com?modos[modo][1]:"")};
+grupo("chips",servicos.map(s=>s[0]),i=>{el("mapa").dataset.sel=i;el("nome").textContent=servicos[i][0];el("desc").textContent=servicos[i][1]});
+grupo("modos",modos.map(m=>m[0]),i=>{modo=i;comparar()});
+grupo("estado",["Com","Sem"],i=>{com=i===0;comparar()});
+el("liga").addEventListener("click",e=>{const on=el("carro").classList.toggle("on");e.target.textContent=on?"Apagar faróis":"Acender faróis";e.target.setAttribute("aria-pressed",on)});
+const abrir=v=>{el("nav").classList.toggle("aberto",v);el("menu").setAttribute("aria-expanded",v)};
+el("menu").addEventListener("click",()=>abrir(!el("nav").classList.contains("aberto")));
+el("nav").addEventListener("click",e=>{if(e.target.closest("a"))abrir(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&el("nav").classList.contains("aberto")){abrir(false);el("menu").focus()}});
+if(CONTATO)el("enviar").textContent="Falar com a Melo Visual";
+el("contato").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=`Olá! Sou da loja ${el("loja").value.trim()} e quero um site como o modelo AutoLight.`;
+ if(CONTATO){window.open(`https://wa.me/${CONTATO}?text=${encodeURIComponent(msg)}`,"_blank","noopener");return}
+ try{await navigator.clipboard.writeText(msg);el("status").textContent="Mensagem copiada. Envie para o seu contato na Melo Visual."}
+ catch{el("status").textContent="Copie e envie à Melo Visual: "+msg}
+});
 </script>
 </body>
 </html>
